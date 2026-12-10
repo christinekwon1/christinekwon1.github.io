@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
 
 * {
   box-sizing: border-box;
@@ -90,6 +90,7 @@ p {
 }
 
 .hero {
+  position: relative;
   display: grid;
   gap: 42px;
   grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
@@ -101,6 +102,41 @@ p {
 .hero-media {
   position: relative;
   animation: riseIn 0.8s ease-out both, gentleFloat 6s ease-in-out 1s infinite;
+}
+
+.profile-fruits {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+}
+
+.profile-fruits-top {
+  bottom: calc(100% + 18px);
+}
+
+.profile-fruits-bottom {
+  top: calc(100% + 18px);
+}
+
+.profile-fruits span {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  opacity: 0.72;
+  animation: profileFruitFloat 3.6s ease-in-out infinite;
+}
+
+.profile-fruits span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.profile-fruits span:nth-child(3) {
+  animation-delay: 1s;
 }
 
 .hero-media::before {
@@ -215,13 +251,78 @@ h1 {
 }
 
 .content-section {
-  margin-top: 34px;
+  position: relative;
+  margin-top: 92px;
   padding: 28px;
+  width: min(72%, 960px);
   border: 1px solid #dfebe5;
   border-radius: 20px;
   background: #fff;
   scroll-margin-top: 102px;
-  animation: riseIn 0.85s ease-out both;
+  animation: slideInFromLeft 0.85s ease-out both;
+}
+
+.content-section:nth-of-type(odd) {
+  margin-right: 0;
+  margin-left: auto;
+  animation-name: slideInFromRight;
+}
+
+.content-section:nth-of-type(even) {
+  margin-right: auto;
+  margin-left: 0;
+  animation-name: slideInFromLeft;
+}
+
+#publications {
+  width: 100%;
+  max-width: 1320px;
+  margin-right: auto;
+  margin-left: auto;
+  animation-name: riseIn;
+}
+
+.section-fruits {
+  position: absolute;
+  top: 50%;
+  right: auto;
+  left: calc(100% + 56px);
+  display: grid;
+  gap: 8px;
+  width: 190px;
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.content-section:nth-of-type(odd) .section-fruits {
+  right: calc(100% + 56px);
+  left: auto;
+}
+
+.section-fruits i {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 88px;
+  font-style: normal;
+  line-height: 1;
+  text-align: center;
+  filter: saturate(0.92);
+}
+
+.section-fruits i:nth-child(1) {
+  justify-self: start;
+  animation: fruitFloat 3.8s ease-in-out infinite;
+}
+
+.section-fruits i:nth-child(2) {
+  justify-self: end;
+  animation: fruitSway 4.2s ease-in-out 0.35s infinite;
+}
+
+.section-fruits i:nth-child(3) {
+  justify-self: start;
+  margin-left: 32px;
+  animation: fruitBounce 3.4s ease-in-out 0.7s infinite;
 }
 
 h2 {
@@ -256,14 +357,15 @@ h2 {
 }
 
 .highlights-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
 .highlight-card {
-  padding: 14px;
+  width: fit-content;
+  padding: 10px 14px;
   border: 1px solid #d8e6e1;
   border-radius: 14px;
   background: #f9fcfb;
@@ -276,9 +378,13 @@ h2 {
 }
 
 .highlight-card h3 {
-  margin-bottom: 8px;
+  margin-bottom: 0;
   color: #16392f;
-  font-size: 20px;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .publications {
@@ -304,6 +410,17 @@ h2 {
 .publication:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 30px rgba(21, 65, 53, 0.14);
+}
+
+.publication-placeholder {
+  border-style: dashed;
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8ff 100%);
+}
+
+.publication-placeholder h3,
+.publication-placeholder .authors,
+.publication-placeholder .venue {
+  color: #718078;
 }
 
 .publication:last-child {
@@ -411,30 +528,52 @@ h2 {
 
 .workshops-grid {
   display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .workshop-card {
-  padding: 24px;
+  position: relative;
+  display: flex;
+  min-height: 0;
+  padding: 18px 18px 64px;
   border: 1px solid #eadcc4;
-  border-radius: 20px;
+  border-radius: 26px;
   background: linear-gradient(145deg, #fffaf0 0%, #f6fbed 100%);
+  box-shadow: 0 10px 24px rgba(116, 91, 45, 0.09);
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.workshop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(116, 91, 45, 0.14);
 }
 
 .workshop-card h3 {
+  margin-bottom: 10px;
   color: #16392f;
-  font-size: 22px;
+  font-size: 18px;
+  line-height: 1.35;
 }
 
 .workshop-year {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
   width: fit-content;
-  margin-bottom: 12px;
+  margin: 0;
   padding: 5px 11px;
   border-radius: 999px;
   background: #fb7548;
   color: #fff;
   font-weight: 700;
+}
+
+.workshop-card > p:last-child {
+  color: #2c3b36;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 @keyframes riseIn {
@@ -448,10 +587,72 @@ h2 {
   }
 }
 
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fruitFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(10deg);
+  }
+}
+
+@keyframes fruitSway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(5deg);
+  }
+  50% {
+    transform: translateX(-12px) rotate(-12deg);
+  }
+}
+
+@keyframes fruitBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.96);
+  }
+  45% {
+    transform: translateY(-16px) scale(1.06);
+  }
+}
+
 @keyframes gentleFloat {
   0%,
   100% {
     transform: translateY(0);
+  }
+
+  @keyframes profileFruitFloat {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(6deg);
+    }
   }
 
   50% {
@@ -528,7 +729,7 @@ h2 {
   }
 
   .highlights-grid {
-    grid-template-columns: 1fr;
+    align-items: flex-start;
   }
 
   .publications,
@@ -542,5 +743,29 @@ h2 {
 
   .content-section {
     padding: 20px;
+    width: 100%;
+    margin-top: 68px;
+  }
+
+  .section-fruits {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 210px;
+    margin: -8px auto 16px;
+    transform: none;
+  }
+
+  .section-fruits i,
+  .section-fruits i:nth-child(1),
+  .section-fruits i:nth-child(2),
+  .section-fruits i:nth-child(3) {
+    margin-left: 0;
+    justify-self: center;
+    font-size: 48px;
   }
 }
