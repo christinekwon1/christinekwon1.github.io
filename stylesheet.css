@@ -413,14 +413,14 @@ h2 {
 }
 
 .publication-placeholder {
-  border-style: dashed;
-  background: linear-gradient(145deg, #ffffff 0%, #f2f8ff 100%);
+  border-style: solid;
+  background: linear-gradient(145deg, #ffffff 0%, #f7fbf8 100%);
 }
 
 .publication-placeholder h3,
 .publication-placeholder .authors,
 .publication-placeholder .venue {
-  color: #718078;
+  color: inherit;
 }
 
 .publication:last-child {
