@@ -573,7 +573,7 @@ h2 {
   text-align: right;
 }
 
-.workshop-card > p:last-child {
+.workshop-card .authors {
   color: #2c3b36;
   font-size: 13px;
   line-height: 1.4;
