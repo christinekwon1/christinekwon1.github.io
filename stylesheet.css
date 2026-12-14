@@ -470,6 +470,11 @@ h2 {
   text-align: right;
 }
 
+.publication .venue-name,
+.publication .venue-acronym {
+  display: block;
+}
+
 .paper-link {
   position: absolute;
   bottom: 18px;
